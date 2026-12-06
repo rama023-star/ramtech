@@ -1,0 +1,11 @@
+{
+  "providedBy": "RAM TECH",
+  "received": "2026-12-03",
+  "usage": "User-approved product and project previews. Source screenshots are copied unchanged; displayed names, currencies, and figures are retained.",
+  "files": [
+    { "file": "ram-inventory-dashboard.jpg", "preview": "RAM TECH Inventory Workspace", "relatedProduct": "RAM Inventory" },
+    { "file": "guestflow-booking-dashboard.png", "preview": "GuestFlow", "placement": "Portfolio" },
+    { "file": "petro-fuel-dashboard.png", "preview": "Petro — Fuel Operations", "relatedProduct": "RAM Fuel" },
+    { "file": "thunders-hc-website.png", "preview": "Thunders HC Website", "placement": "Portfolio" }
+  ]
+}

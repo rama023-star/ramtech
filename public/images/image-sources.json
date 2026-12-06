@@ -1,0 +1,115 @@
+[
+  {
+    "file": "infrastructure.webp",
+    "source": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31",
+    "description": "Server racks and network infrastructure",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "security.webp",
+    "source": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b",
+    "description": "Digital security and illuminated computing equipment",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "surveillance.webp",
+    "source": "https://images.unsplash.com/photo-1557597774-9d273605dfa9",
+    "description": "Security surveillance camera",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "team.webp",
+    "source": "https://images.unsplash.com/photo-1521737711867-e3b97375f902",
+    "description": "Professionals collaborating around a table",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "software.webp",
+    "source": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
+    "description": "Software development on a computer screen",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "workspace.webp",
+    "source": "https://images.unsplash.com/photo-1497366811353-6870744d04b2",
+    "description": "Contemporary office workspace",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "healthcare.webp",
+    "source": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d",
+    "description": "Hospital and healthcare environment",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "architecture.webp",
+    "source": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab",
+    "description": "Modern commercial architecture",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "retail.webp",
+    "source": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
+    "description": "Retail shop interior",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "agriculture.webp",
+    "source": "https://images.unsplash.com/photo-1500382017468-9049fed747ef",
+    "description": "Cultivated agricultural landscape",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "sports.webp",
+    "source": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211",
+    "description": "Athletes running on a track",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "construction.webp",
+    "source": "https://images.unsplash.com/photo-1504307651254-35680f356dfd",
+    "description": "Construction professionals at work",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "hospitality.webp",
+    "source": "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+    "description": "Hotel and hospitality setting",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "logistics.webp",
+    "source": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d",
+    "description": "Warehouse storage and logistics",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "energy.webp",
+    "source": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e",
+    "description": "Electricity transmission infrastructure",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "analytics.webp",
+    "source": "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
+    "description": "Business analytics dashboard on a screen",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "creative.webp",
+    "source": "https://images.unsplash.com/photo-1558655146-9f40138edfeb",
+    "description": "Graphic design and visual communication materials",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "education.webp",
+    "source": "https://images.unsplash.com/photo-1760348082205-8bda5fbdd7b5",
+    "description": "Graduation celebration with family and friends; Mattia Revelant / Unsplash",
+    "usage": "Illustrative stock imagery; does not depict RAM TECH employees, clients or completed work."
+  },
+  {
+    "file": "digital-architecture.webp",
+    "source": "OpenAI built-in Image Generation",
+    "prompt": "Refined cinematic 3D digital architecture landscape: thin illuminated cyan and blue fiber-optic connections between dark metallic server monoliths, glass layers and precision engineering detail. Midnight navy, restrained cyan lights, realistic materials. Wide 16:9 composition, calm dark left 55 percent for white text, detail on right and bottom. No text, logos, humans, watermarks or borders."
+  }
+]

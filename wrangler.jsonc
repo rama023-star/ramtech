@@ -1,0 +1,14 @@
+{
+  "name": "ram-tech-site",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "ramtechsoln.com", "custom_domain": true },
+    { "pattern": "www.ramtechsoln.com", "custom_domain": true }
+  ]
+}

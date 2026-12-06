@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+:root {
+  --ram-midnight: #071426;
+  --ram-deep-black: #050B14;
+  --ram-elevated: #0B1B32;
+  --ram-electric-blue: #2563EB;
+  --ram-cyan: #06B6D4;
+  --ram-white: #FFFFFF;
+  --ram-soft-gray: #F1F5F9;
+  --ram-slate: #94A3B8;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--ram-deep-black);
+    color: var(--ram-white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Architectural Background Grids */
+.ram-tech-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  vertical-align: middle;
+  user-select: none;
+  flex-shrink: 0;
+}
+.ram-tech-brand__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  background: #050B14;
+}
+.ram-tech-brand__artwork {
+  display: block;
+  width: 2.625rem;
+  height: 2.8125rem;
+  flex-shrink: 0;
+  mix-blend-mode: screen;
+}
+.ram-tech-brand__wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: left;
+}
+.ram-tech-brand__tech {
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--ram-cyan);
+}
+.ram-tech-brand__tagline {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #94A3B8;
+}
+.ram-tech-brand--dark .ram-tech-brand__artwork {
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+.ram-tech-brand--dark .ram-tech-brand__badge {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+}
+.ram-tech-brand--dark .ram-tech-brand__tech { color: #0F172A; }
+.ram-tech-brand--dark .ram-tech-brand__tagline { color: #475569; }
+@media print {
+  .ram-tech-brand__badge { background: #FFFFFF; border-color: #CBD5E1; }
+  .ram-tech-brand__artwork { filter: invert(1); mix-blend-mode: multiply; }
+  .ram-tech-brand__tech, .ram-tech-brand__tagline { color: #0F172A; }
+}
+
+.bg-arch-grid-dark {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+}
+
+.bg-arch-grid-light {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+
+.bg-radial-glow {
+  background: radial-gradient(circle at 65% 30%, rgba(37, 99, 235, 0.18) 0%, rgba(6, 182, 212, 0.08) 38%, transparent 70%);
+}
+
+/* Editorial photography and quiet, brand-toned image surfaces. */
+.image-hero,
+.image-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image: none;
+}
+
+.image-hero > :not(.image-backdrop),
+.image-surface > :not(.image-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
+.image-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #071426;
+}
+
+.image-backdrop img,
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-backdrop img {
+  opacity: 0.85;
+}
+
+.image-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(5, 11, 20, 0.92), transparent 45%),
+    linear-gradient(90deg, rgba(5, 11, 20, 0.97) 0%, rgba(5, 11, 20, 0.88) 42%, rgba(5, 11, 20, 0.45) 75%, rgba(5, 11, 20, 0.25));
+}
+
+.image-backdrop--digital img { opacity: 1; }
+.image-backdrop--digital::after {
+  background: linear-gradient(90deg, rgba(5, 11, 20, 0.6), rgba(5, 11, 20, 0.1)),
+    linear-gradient(0deg, #050B14, transparent 35%);
+}
+
+.image-backdrop--quiet img { opacity: 0.32; }
+.image-backdrop--quiet::after {
+  background: linear-gradient(90deg, rgba(5, 11, 20, 0.95), rgba(5, 11, 20, 0.55));
+}
+
+.card-image {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #0B1B32;
+}
+
+.card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(7, 20, 38, 0.4), rgba(37, 99, 235, 0.04));
+}
+
+.card-image img {
+  transition: transform 500ms ease, filter 500ms ease;
+  filter: saturate(0.8);
+}
+
+.group:hover .card-image img,
+.group:focus-visible .card-image img {
+  transform: scale(1.035);
+  filter: saturate(1);
+}
+
+.card-image--compact { height: 140px; margin-bottom: 1.25rem; }
+.card-image--wide { height: clamp(180px, 24vw, 280px); margin-bottom: 1.5rem; }
+.card-image--flush { border-radius: 0; height: 190px; }
+.card-image--industry { height: 150px; margin-bottom: 1rem; }
+
+.product-card-preview {
+  background: radial-gradient(ellipse at top right, rgba(6, 182, 212, 0.12), transparent 60%), #071426;
+  padding: 1rem;
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .image-backdrop::after {
+    background: linear-gradient(90deg, rgba(5, 11, 20, 0.93), rgba(5, 11, 20, 0.7)),
+      linear-gradient(0deg, #050B14, transparent 60%);
+  }
+}
+
+/* Accessible Focus States */
+.marketing-details summary {
+  list-style: none;
+}
+.marketing-details summary::-webkit-details-marker {
+  display: none;
+}
+.marketing-details summary svg {
+  transition: transform 200ms ease;
+}
+.marketing-details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--ram-cyan);
+  outline-offset: 2px;
+}
+
+.ram-modal {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow-y: auto;
+}
+.ram-modal[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ram-modal::backdrop {
+  background: rgb(0 0 0 / 80%);
+  backdrop-filter: blur(4px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050B14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

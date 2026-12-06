@@ -1,0 +1,19 @@
+node_modules/
+dist/
+output/
+.image-tools/
+__pycache__/
+
+# Local tools, hosting state, and editor settings
+.qodo/
+.vscode/
+.wrangler/
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo
+
+# Keep private environment values out of the repository
+.env
+.env.*
+!.env.example
