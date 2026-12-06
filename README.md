@@ -180,6 +180,12 @@ Configure the selected host to serve each route's directory `index.html` and ret
 
 Root-domain hosting is the current supported base. Changing `siteConfig.domain.primaryDomain` and rebuilding updates generated canonical/social URLs, the sitemap and `robots.txt`. The local development/preview server is not the production hosting service.
 
+### Search visibility after launch
+
+Search metadata is centralized in `src/data/pageRoutes.ts`. Product search titles describe each product's purpose and retain development/planned labels; shorter portfolio and article search titles leave the full visible headings intact. The shared SEO renderer includes linked `Organization`, `WebSite`, `WebPage`, breadcrumb, service and article structured data. No ratings, pricing, customer results, or local office address are invented.
+
+After Cloudflare publishes the latest GitHub commit, verify that `https://ramtechsoln.com`, its clean page URLs, `/robots.txt` and `/sitemap.xml` are publicly reachable. Confirm that unknown URLs return HTTP 404 and that `www` redirects to the canonical apex while preserving path and query. Verify a `ramtechsoln.com` domain property in Google Search Console using the actual supplied DNS verification record, submit `https://ramtechsoln.com/sitemap.xml`, and inspect the homepage plus representative service/product URLs. Verification and submission require the owner's Google account; neither is performed by a source-code build. Search engines control crawling, indexing and ranking.
+
 ### Cloudflare deployment: ramtechsoln.com
 
 The configured production origin is **https://ramtechsoln.com**. `wrangler.jsonc` prepares an assets-only Workers deployment named `ram-tech-site`, with custom domains for the apex and `www`. Clean directory-index pages are served without trailing slashes, and missing assets use `404.html` with HTTP 404. The `workers.dev` alias is disabled. This file contains no account credential.

@@ -35,6 +35,21 @@ test('unknown routes never inherit another page or legal document', () => {
   }
 });
 
+test('search metadata distinguishes products and keeps editorial headings intact', () => {
+  const indexable = pageRoutes.filter(page => !page.noindex);
+  assert.equal(new Set(indexable.map(page => page.title)).size, indexable.length, 'Search titles must be unique');
+  assert.equal(new Set(indexable.map(page => page.description)).size, indexable.length, 'Descriptions must be unique');
+  assert.match(getPageSEO('/products/ram-crm').title, /CRM.*Customer.*sales/i);
+  assert.match(getPageSEO('/products/ram-automation').title, /in development/i);
+  assert.match(getPageSEO('/products/ram-sports').title, /planned/i);
+  const article = '/insights/practical-ai-workflow-automation-without-hype';
+  const { markup, head } = render(article);
+  const graph = JSON.parse(head.match(/type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const headline = graph['@graph'].find(node => node['@type'] === 'TechArticle').headline;
+  assert.notEqual(headline, getPageSEO(article).title);
+  assert.match(markup, /Moving Beyond Hype to Measurable ROI/);
+});
+
 for (const page of pageRoutes) test(`pre-rendered document: ${page.path}`, async () => {
   const file = page.path === '/' ? 'dist/index.html' : path.join('dist', page.path.slice(1), 'index.html');
   const html = await fs.readFile(file, 'utf8');
@@ -56,6 +71,20 @@ for (const page of pageRoutes) test(`pre-rendered document: ${page.path}`, async
   }
   const graph = JSON.parse(html.match(/<script id="ramtech-json-ld" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.ok(graph['@graph'].some(n => n['@type'] === 'Organization'));
+  const website = graph['@graph'].find(n => n['@type'] === 'WebSite');
+  assert.equal(website.name, 'RAM TECH');
+  assert.equal(website.url, `${siteOrigin}/`);
+  const webPage = graph['@graph'].find(n => n['@type'] === 'WebPage');
+  assert.equal(webPage.url, `${siteOrigin}${page.path}`);
+  assert.equal(webPage.isPartOf['@id'], website['@id']);
+  const ids = graph['@graph'].map(node => node['@id']);
+  assert.equal(new Set(ids).size, ids.length, 'Structured data node identifiers must be unique');
+  const checkReferences = value => {
+    if (!value || typeof value !== 'object') return;
+    if (value['@id']) assert.ok(ids.includes(value['@id']), `Unresolved structured data reference: ${value['@id']}`);
+    Object.values(value).forEach(checkReferences);
+  };
+  checkReferences(graph);
   if (page.schemaType === 'Article') {
     assert.ok(graph['@graph'].some(n => n['@type'] === 'TechArticle' && n.mainEntityOfPage === `${siteOrigin}${page.path}`));
     assert.ok(html.includes('property="og:type" content="article"'));

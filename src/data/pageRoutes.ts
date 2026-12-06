@@ -7,6 +7,41 @@ import { serviceDescriptions } from './serviceDescriptions';
 import { productScreenshot } from './providedPreviews';
 import type { SEOConfig } from '../utils/seoManager';
 
+// Keep search titles concise while the full editorial headings remain on the page.
+const searchTitles: Record<string, string> = {
+  'ram-crm': 'RAM CRM: Customer & sales management',
+  'ram-property': 'RAM Property: Property & rent management',
+  'ram-school': 'RAM School: Student records, results & fees',
+  'ram-pos': 'RAM POS: Point of sale & stock management',
+  'ram-sms': 'RAM SMS: Bulk messaging & customer alerts',
+  'ram-fuel': 'RAM Fuel: Fuel station management preview',
+  'ram-inventory': 'RAM Inventory: Stock & warehouse management',
+  'ram-hr': 'RAM HR: Staff, attendance & payroll preview',
+  'ram-erp': 'RAM ERP: Business management in development',
+  'ram-analytics': 'RAM Analytics: Business reporting in development',
+  'ram-automation': 'RAM Automation: Workflow tools in development',
+  'ram-sports': 'RAM Sports: Planned club & league management',
+  'multi-tenant-property-arcade-suite': 'Property & estate billing architecture',
+  'school-competency-bursar-portal': 'School grading & fee management design',
+  'fuel-station-wet-stock-telemetry': 'Fuel station shift & tank reconciliation design',
+  'enterprise-corporate-portal-architecture': 'Corporate website platform blueprint',
+  'multi-floor-campus-vlan-network-blueprint': 'Office & campus network blueprint',
+  'perimeter-hd-ip-surveillance-architecture': 'IP CCTV & perimeter surveillance blueprint',
+  'biometric-door-turnstile-access-blueprint': 'Biometric access & attendance blueprint',
+  'automated-invoice-ocr-lead-workflow': 'Invoice OCR & lead automation design',
+  'enterprise-visual-identity-design-system': 'Technology brand identity & design system',
+  'docker-cloud-devops-321-backup-architecture': 'Cloud hosting & encrypted backup blueprint',
+  'architecting-offline-resilient-business-systems-east-africa': 'Offline-resilient business systems in Uganda',
+  '3-2-1-backup-cybersecurity-baseline-uganda-smes': '3-2-1 backups & ransomware protection',
+  'vlan-segmentation-dual-isp-failover-enterprise-networks': 'Office networks: Cabling, VLANs & ISP failover',
+  'practical-ai-workflow-automation-without-hype': 'Practical AI & workflow automation',
+  'cloud-migration-corporate-email-authentication-spf-dkim-dmarc': 'Business email security: SPF, DKIM & DMARC',
+  'automating-property-fuel-retail-reconciliation': 'Revenue reconciliation for property, retail & fuel',
+  'digital-transformation-roadmap-paper-to-erp': 'Digital transformation: From paper to ERP',
+  'intelligent-ip-cctv-storage-retention-biometric-access': 'CCTV storage & biometric access explained',
+  'ram-tech-multidisciplinary-enterprise-architecture-vision': 'Connecting software, business systems & infrastructure',
+};
+
 const topPages = [
   ['/', 'Software & IT solutions in Uganda', 'RAM TECH builds software and business systems, installs networks and security systems, and provides IT support for organizations in Uganda and beyond.'],
   ['/about', 'About RAM TECH', 'Get to know RAM TECH, our approach to software and infrastructure, and how we work with businesses in Uganda and beyond.'],
@@ -30,14 +65,15 @@ export const pageRoutes: SEOConfig[] = [
   })),
   ...productsData.map((p) => {
     const preview = productScreenshot(p.slug);
-    return { path: `/products/${p.slug}`, title: p.name, description: productPresentation[p.slug]?.description ?? p.description,
+    return { path: `/products/${p.slug}`, title: searchTitles[p.slug] ?? p.name,
+      description: `${p.name}: ${productPresentation[p.slug]?.description ?? p.description}`,
       breadcrumbs: [{ name: 'Products', path: '/products' }, { name: p.name, path: `/products/${p.slug}` }],
       ...(preview ? { image: { path: `/previews/${preview.file}`, width: preview.width, height: preview.height, alt: preview.alt } } : {}),
     };
   }),
-  ...portfolioData.map((p) => ({ path: `/portfolio/${p.slug}`, title: p.title, description: p.shortSummary,
+  ...portfolioData.map((p) => ({ path: `/portfolio/${p.slug}`, title: searchTitles[p.slug] ?? p.title, description: p.shortSummary,
     breadcrumbs: [{ name: 'Portfolio', path: '/portfolio' }, { name: p.title, path: `/portfolio/${p.slug}` }] })),
-  ...insightsData.map((a) => ({ path: `/insights/${a.slug}`, title: a.title, description: a.description,
+  ...insightsData.map((a) => ({ path: `/insights/${a.slug}`, title: searchTitles[a.slug] ?? a.title, description: a.description,
     breadcrumbs: [{ name: 'Insights', path: '/insights' }, { name: a.title, path: `/insights/${a.slug}` }],
     schemaType: 'Article' as const, articleSchemaData: { headline: a.title, description: a.description, author: a.author, datePublished: a.publishedDate },
   })),

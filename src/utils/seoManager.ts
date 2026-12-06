@@ -63,11 +63,33 @@ export function buildPageSEO(config: SEOConfig) {
         'Data Analytics and Business Intelligence',
       ],
     },
+    {
+      '@type': 'WebSite',
+      '@id': `${baseUrl}/#website`,
+      name: defaultSiteConfig.company.name,
+      url: `${baseUrl}/`,
+      inLanguage: 'en',
+      publisher: { '@id': `${baseUrl}/#organization` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: config.title,
+      description: config.description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${baseUrl}/#website` },
+      about: { '@id': `${baseUrl}/#organization` },
+      ...(config.breadcrumbs?.length ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
+      ...(config.schemaType === 'Service' && config.serviceSchemaData ? { mainEntity: { '@id': `${url}#service` } } : {}),
+      ...(config.schemaType === 'Article' && config.articleSchemaData ? { mainEntity: { '@id': `${url}#article` } } : {}),
+    },
   ];
 
   if (config.breadcrumbs && config.breadcrumbs.length > 0) {
     graph.push({
       '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
       itemListElement: [
         {
           '@type': 'ListItem',
@@ -88,6 +110,8 @@ export function buildPageSEO(config: SEOConfig) {
   if (config.schemaType === 'Service' && config.serviceSchemaData) {
     graph.push({
       '@type': 'Service',
+      '@id': `${url}#service`,
+      url,
       name: config.serviceSchemaData.name,
       description: config.serviceSchemaData.description,
       serviceType: config.serviceSchemaData.serviceType,
@@ -104,6 +128,7 @@ export function buildPageSEO(config: SEOConfig) {
   if (config.schemaType === 'Article' && config.articleSchemaData) {
     graph.push({
       '@type': 'TechArticle',
+      '@id': `${url}#article`,
       headline: config.articleSchemaData.headline,
       description: config.articleSchemaData.description,
       datePublished: config.articleSchemaData.datePublished,
