@@ -534,7 +534,7 @@ export const Footer: React.FC<FooterProps> = ({
             <span className="text-[#94A3B8]">{siteConfig.company.tagline}</span>
           </div>
           <div className="flex items-center gap-4 font-mono-tech">
-            <span>DOMAIN: {siteConfig.domain.primaryDomain}</span>
+           /* <span>DOMAIN: {siteConfig.domain.primaryDomain}</span>*/
             {onOpenConfigModal && <><span>•</span>
             <button
               type="button"
